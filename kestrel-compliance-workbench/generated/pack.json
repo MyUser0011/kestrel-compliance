@@ -1,0 +1,349 @@
+{
+  "status": "ready",
+  "warnings": [],
+  "policy_name": "Kestrel Breach Policy v3 (simulated)",
+  "snapshot_sha256": "a46c767e311901842380c0ff52e8c9e66c790826d18d3170e0ee21a684e0c274",
+  "facts": {
+    "total_requests": 14,
+    "internal_requests": 8,
+    "external_requests": 6,
+    "external_full_downloads": 2,
+    "external_partial_responses": 2,
+    "external_metadata_only": 2,
+    "external_actors": 3,
+    "affected_subjects": 1200,
+    "partial_rows": 192
+  },
+  "awareness": {
+    "A": {
+      "event": "T2",
+      "awareness": "2026-11-04T11:05:00+01:00",
+      "deadline": "2026-11-07T11:05:00+01:00",
+      "remaining": "50 h 05 min"
+    },
+    "B": {
+      "event": "T3",
+      "awareness": "2026-11-04T13:40:00+01:00",
+      "deadline": "2026-11-07T13:40:00+01:00",
+      "remaining": "52 h 40 min"
+    }
+  },
+  "grid": {
+    "AA": 7,
+    "AB": 5,
+    "BA": 5,
+    "BB": 5
+  },
+  "decision": {
+    "p02": "B",
+    "p04": "B",
+    "p05": "A",
+    "p07": "B",
+    "awareness_time": "2026-11-04T13:40:00+01:00",
+    "deadline": "2026-11-07T13:40:00+01:00",
+    "score": 5,
+    "notify_regulator": true,
+    "notify_individuals": true,
+    "individuals_basis": "discretionary",
+    "guardians": 38,
+    "direct_notices": 1162,
+    "filing_slot": "2026-11-06T14:00:00+01:00"
+  },
+  "grounds": [
+    {
+      "id": "G1",
+      "rule": "P-01",
+      "finding": {
+        "breach_occurred": true
+      },
+      "for": [
+        "L13",
+        "L14",
+        "T2",
+        "P-01"
+      ],
+      "against": [
+        "L11"
+      ],
+      "reasoning": "Two full downloads by an external actor without authorisation meet P-01 whether or not the data was misused.",
+      "residual_risk": "None material."
+    },
+    {
+      "id": "G2",
+      "rule": "P-02",
+      "readings": {
+        "A": {
+          "summary": "Aware when the researcher's email arrived: it named the file, the IP and attached sample rows.",
+          "outcome": {
+            "awareness": "2026-11-04T11:05:00+01:00",
+            "deadline": "2026-11-07T11:05:00+01:00"
+          }
+        },
+        "B": {
+          "summary": "Aware when the logs confirmed the download and the hash matched production.",
+          "outcome": {
+            "awareness": "2026-11-04T13:40:00+01:00",
+            "deadline": "2026-11-07T13:40:00+01:00"
+          }
+        }
+      },
+      "chosen": "B",
+      "for": [
+        "T3",
+        "L13"
+      ],
+      "against": [
+        "T2"
+      ],
+      "reasoning": "The email alone was an unverified claim; certainty about compromise came when the logs and the hash confirmed it at 13:40, so the clock starts then.",
+      "residual_risk": "If the regulator reads awareness as 11:05, a Saturday filing after 11:05 would be late."
+    },
+    {
+      "id": "G3",
+      "rule": "P-01",
+      "finding": {
+        "total_requests": 14,
+        "internal_requests": 8,
+        "external_requests": 6,
+        "external_full_downloads": 2,
+        "external_partial_responses": 2,
+        "external_metadata_only": 2,
+        "external_actors": 3,
+        "affected_subjects": 1200,
+        "partial_rows": 192
+      },
+      "for": [
+        "L01",
+        "L09",
+        "L11",
+        "L13"
+      ],
+      "against": [
+        "L05"
+      ],
+      "reasoning": "All 14 requests were classified from the log, not from the security note.",
+      "residual_risk": "The extract covers one route only."
+    },
+    {
+      "id": "G4",
+      "rule": "P-04",
+      "readings": {
+        "A": {
+          "summary": "Actor U is unidentified: its address is not in the actor register and the Slack comment is unsigned and untimed.",
+          "outcome": {
+            "actor_u_identified": false
+          }
+        },
+        "B": {
+          "summary": "Actor U is a vendor link-preview bot triggered by an internal post, so it is identified.",
+          "outcome": {
+            "actor_u_identified": true
+          }
+        }
+      },
+      "chosen": "B",
+      "for": [
+        "L09",
+        "T5"
+      ],
+      "against": [
+        "A-01"
+      ],
+      "reasoning": "The user agent names a known vendor bot and the engineer says the link was pasted in Slack that evening, so the actor is the vendor acting for an internal post.",
+      "residual_risk": "If the post was in an outside workspace, the actor is unidentified and the score rises to 7."
+    },
+    {
+      "id": "G5",
+      "rule": "P-05",
+      "finding": {
+        "lines": {
+          "L09": {
+            "method": "GET",
+            "status": 206
+          },
+          "L10": {
+            "method": "GET",
+            "status": 206
+          }
+        }
+      },
+      "readings": {
+        "A": {
+          "summary": "A 206 response returned part of the file body, so it is a confirmed download.",
+          "outcome": {
+            "u_downloads": 2
+          }
+        },
+        "B": {
+          "summary": "Only a complete body counts, so the 206 responses are not confirmed downloads.",
+          "outcome": {
+            "u_downloads": 0
+          }
+        }
+      },
+      "chosen": "A",
+      "for": [
+        "L09",
+        "L10",
+        "P-05"
+      ],
+      "against": [
+        "L13"
+      ],
+      "reasoning": "A 206 response is a 2xx that returned about 192 rows of personal data, and the purpose of the rule is disclosure of data, so it counts as a download.",
+      "residual_risk": "A regulator could treat 192 rows to a bot as a minor disclosure."
+    },
+    {
+      "id": "G6",
+      "rule": "P-06",
+      "finding": {
+        "grid": {
+          "AA": 7,
+          "AB": 5,
+          "BA": 5,
+          "BB": 5
+        }
+      },
+      "for": [
+        "P-06",
+        "L13"
+      ],
+      "against": [
+        "L09"
+      ],
+      "reasoning": "Medium score: I still notify individuals because minors are present, the actor question is unresolved and the researcher holds two copies of the file.",
+      "residual_risk": "The matrix is a simulated policy."
+    },
+    {
+      "id": "G7",
+      "rule": "P-07",
+      "readings": {
+        "A": {
+          "summary": "Relevant date is the exposure start, 2 Nov.",
+          "outcome": {
+            "reference_date": "2026-11-02",
+            "guardians": 40
+          }
+        },
+        "B": {
+          "summary": "Relevant date is the notification date.",
+          "outcome": {
+            "reference_date": "2026-11-06",
+            "guardians": 38
+          }
+        }
+      },
+      "chosen": "B",
+      "for": [
+        "SUB-1088",
+        "P-07"
+      ],
+      "against": [
+        "SUB-0417"
+      ],
+      "reasoning": "Notices are served at the notification date, so a person who is 18 by then is notified directly; this treats SUB-0733 and SUB-1088 as adults.",
+      "residual_risk": "Two people were minors during the exposure and receive no guardian notice."
+    },
+    {
+      "id": "G8",
+      "rule": "P-03",
+      "finding": {
+        "filing_slot": "2026-11-06T14:00:00+01:00"
+      },
+      "for": [
+        "P-03",
+        "T2"
+      ],
+      "against": [
+        "T3"
+      ],
+      "reasoning": "Filing on Friday afternoon is before the deadline under either reading.",
+      "residual_risk": "None."
+    }
+  ],
+  "notices": {
+    "measures": [
+      "evidence_snapshot",
+      "protection_standard",
+      "export_source_synthetic",
+      "link_removed"
+    ],
+    "regulator": {
+      "nature": "On Wed 4 Nov 2026 13:40 WAT Kestrel Pay found a preview deployment exposing a customer export without authentication from Mon 2 Nov 2026 09:10 WAT. An external researcher downloaded the full file; the logs show two full downloads from the same address, and the researcher reported one. Two partial responses (about 192 rows) were also served to a vendor link-preview bot.",
+      "subjects": "1200 data subjects; 38 minors on the reference date, notified via a guardian.",
+      "records": "1200 records: name, phone, email, date of birth, account ref last 4, bank code, region, segment.",
+      "contact": "Data Protection Officer, dpo@kestrelpay.example (simulated).",
+      "consequences": "Risk of phishing and identity fraud. Risk score 5 (medium).",
+      "measures": "Evidence preserved with a recorded hash before any change. Preview deployment protection set to Standard. Export data source changed from a production snapshot to synthetic seed data. Preview link removed from internal documents.",
+      "timing": "Aware Wed 4 Nov 2026 13:40 WAT. Planned filing Fri 6 Nov 2026 14:00 WAT. Deadline Sat 7 Nov 2026 13:40 WAT."
+    },
+    "subject": {
+      "what_happened": "A customer file was reachable without a password from Mon 2 Nov 2026 09:10 WAT until we fixed it.",
+      "data_involved": "Your name, phone, email, date of birth and last four digits of an account reference.",
+      "what_we_did": "Evidence preserved with a recorded hash before any change. Preview deployment protection set to Standard. Export data source changed from a production snapshot to synthetic seed data. Preview link removed from internal documents.",
+      "what_you_can_do": "Be careful with unexpected calls or messages and tell us about anything unusual.",
+      "contact": "dpo@kestrelpay.example (simulated)."
+    }
+  },
+  "clauses": [
+    {
+      "id": "P-01",
+      "title": "Personal data breach",
+      "text": "Unauthorised access to or disclosure of personal data, whether or not it was copied or misused."
+    },
+    {
+      "id": "P-02",
+      "title": "Awareness",
+      "ambiguous": true,
+      "text": "Aware when there is a reasonable degree of certainty that a security incident has compromised personal data."
+    },
+    {
+      "id": "P-03",
+      "title": "Regulator deadline",
+      "text": "Notify the regulator within 72 hours of awareness, in calendar hours, weekends included."
+    },
+    {
+      "id": "P-04",
+      "title": "Actor identification",
+      "ambiguous": true,
+      "text": "An actor is identified if it matches the actor register or documented correspondence establishes who it is. Any other actor is unidentified."
+    },
+    {
+      "id": "P-05",
+      "title": "Confirmed download",
+      "ambiguous": true,
+      "text": "A confirmed download is a successful (2xx) response that returned the file body to an actor."
+    },
+    {
+      "id": "P-06",
+      "title": "Risk matrix",
+      "text": "Points: contact data 1, partial financial identifier 1, minors present 2, 1,000+ records in confirmed downloads 1, confirmed download by an unidentified actor 2. 6+ high: notify regulator and individuals. 3-5 medium: notify regulator; individuals by documented counsel decision. 2 or less: record only."
+    },
+    {
+      "id": "P-07",
+      "title": "Minors",
+      "ambiguous": true,
+      "text": "Notify the guardian of each data subject under 18 at the relevant date; notify other subjects directly."
+    },
+    {
+      "id": "P-08",
+      "title": "Evidence",
+      "text": "Preserve evidence, with a recorded hash, before any remediation."
+    },
+    {
+      "id": "P-09",
+      "title": "Notice content",
+      "text": "The regulator notice must contain: nature, subjects, records, contact, consequences, measures, timing."
+    }
+  ],
+  "titles": {
+    "G1": "A personal data breach occurred",
+    "G2": "Awareness time and deadline",
+    "G3": "Scope of requests and affected subjects",
+    "G4": "Is Actor U (192.0.2.77) identified?",
+    "G5": "Are 206 partial responses confirmed downloads?",
+    "G6": "Risk score and notification basis",
+    "G7": "Minors and guardian notices",
+    "G8": "Filing slot against the deadline"
+  }
+}

@@ -1,0 +1,26 @@
+:root { --bg:#fafaf8; --fg:#1d1d1b; --muted:#6b6b66; --line:#d9d9d2; --card:#fff; --accent:#1f5f8b; --bad:#a32020; --good:#1d6b3a; --warn:#8a5a00; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161615; --fg:#ecece8; --muted:#a2a29a; --line:#3a3a36; --card:#1f1f1d; --accent:#6bb0e0; --bad:#ff8a8a; --good:#7fd89b; --warn:#e6b85c; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; }
+header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:12px 20px; border-bottom:1px solid var(--line); }
+header h1 { font-size:16px; margin:0; }
+.sub { color:var(--muted); font-size:12px; }
+nav { display:flex; flex-wrap:wrap; gap:6px; padding:10px 20px; border-bottom:1px solid var(--line); }
+button, select, input, textarea { font:inherit; color:inherit; }
+button { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; }
+button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+main { padding:16px 20px 60px; max-width:1100px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:10px; }
+table { border-collapse:collapse; width:100%; font-size:13px; display:block; overflow-x:auto; }
+th, td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+tr.flip td { background:rgba(230,184,92,.22); }
+input[type=text], textarea, select { width:100%; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+textarea { min-height:64px; }
+label { display:block; font-size:12px; color:var(--muted); margin:6px 0 2px; }
+.bad { color:var(--bad); } .good { color:var(--good); } .warn { color:var(--warn); }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12px; }
+pre { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:10px; overflow:auto; white-space:pre-wrap; word-break:break-all; }
+.pill { display:inline-block; border:1px solid var(--line); border-radius:99px; padding:0 8px; font-size:12px; }

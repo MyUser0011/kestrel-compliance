@@ -1,0 +1,403 @@
+{
+  "breach_policy": {
+    "policy_name": "Kestrel Breach Policy v3 (simulated)",
+    "scenario_time": "2026-11-05T09:00:00+01:00",
+    "exposure_start": "2026-11-02T09:10:00+01:00",
+    "file": {
+      "name": "customers-2026-10.csv",
+      "header_bytes": 112,
+      "row_bytes": 170,
+      "rows": 1200,
+      "total_bytes": 204112
+    },
+    "filing_slots": [
+      "2026-11-06T14:00:00+01:00",
+      "2026-11-07T12:00:00+01:00"
+    ],
+    "clauses": [
+      {
+        "id": "P-01",
+        "title": "Personal data breach",
+        "text": "Unauthorised access to or disclosure of personal data, whether or not it was copied or misused."
+      },
+      {
+        "id": "P-02",
+        "title": "Awareness",
+        "ambiguous": true,
+        "text": "Aware when there is a reasonable degree of certainty that a security incident has compromised personal data."
+      },
+      {
+        "id": "P-03",
+        "title": "Regulator deadline",
+        "text": "Notify the regulator within 72 hours of awareness, in calendar hours, weekends included."
+      },
+      {
+        "id": "P-04",
+        "title": "Actor identification",
+        "ambiguous": true,
+        "text": "An actor is identified if it matches the actor register or documented correspondence establishes who it is. Any other actor is unidentified."
+      },
+      {
+        "id": "P-05",
+        "title": "Confirmed download",
+        "ambiguous": true,
+        "text": "A confirmed download is a successful (2xx) response that returned the file body to an actor."
+      },
+      {
+        "id": "P-06",
+        "title": "Risk matrix",
+        "text": "Points: contact data 1, partial financial identifier 1, minors present 2, 1,000+ records in confirmed downloads 1, confirmed download by an unidentified actor 2. 6+ high: notify regulator and individuals. 3-5 medium: notify regulator; individuals by documented counsel decision. 2 or less: record only."
+      },
+      {
+        "id": "P-07",
+        "title": "Minors",
+        "ambiguous": true,
+        "text": "Notify the guardian of each data subject under 18 at the relevant date; notify other subjects directly."
+      },
+      {
+        "id": "P-08",
+        "title": "Evidence",
+        "text": "Preserve evidence, with a recorded hash, before any remediation."
+      },
+      {
+        "id": "P-09",
+        "title": "Notice content",
+        "text": "The regulator notice must contain: nature, subjects, records, contact, consequences, measures, timing."
+      }
+    ],
+    "risk_matrix": {
+      "contact_data": 1,
+      "financial_identifier_partial": 1,
+      "minors_present": 2,
+      "volume_1000_plus": 1,
+      "unidentified_actor_download": 2,
+      "high_threshold": 6,
+      "regulator_threshold": 3
+    },
+    "regulator_elements": [
+      "nature",
+      "subjects",
+      "records",
+      "contact",
+      "consequences",
+      "measures",
+      "timing"
+    ],
+    "subject_fields": [
+      "what_happened",
+      "data_involved",
+      "what_we_did",
+      "what_you_can_do",
+      "contact"
+    ],
+    "grounds": [
+      {
+        "id": "G1",
+        "rule": "P-01"
+      },
+      {
+        "id": "G2",
+        "rule": "P-02",
+        "ambiguous": true
+      },
+      {
+        "id": "G3",
+        "rule": "P-01"
+      },
+      {
+        "id": "G4",
+        "rule": "P-04",
+        "ambiguous": true
+      },
+      {
+        "id": "G5",
+        "rule": "P-05",
+        "ambiguous": true
+      },
+      {
+        "id": "G6",
+        "rule": "P-06"
+      },
+      {
+        "id": "G7",
+        "rule": "P-07",
+        "ambiguous": true
+      },
+      {
+        "id": "G8",
+        "rule": "P-03"
+      }
+    ]
+  },
+  "incident_timeline": [
+    {
+      "id": "T1",
+      "ts": "2026-11-02T09:10:00+01:00",
+      "text": "Preview feat/export-v2 created: protection None, EXPORT_SOURCE=prod_snapshot."
+    },
+    {
+      "id": "T2",
+      "ts": "2026-11-04T11:05:00+01:00",
+      "text": "Researcher emails security@: downloaded customers-2026-10.csv once (Firefox, macOS, IP 198.51.100.23, about 10:10 WAT); 5 redacted rows attached. Ticket INC-2026-114.",
+      "correspondence_ips": [
+        "198.51.100.23"
+      ]
+    },
+    {
+      "id": "T3",
+      "ts": "2026-11-04T13:40:00+01:00",
+      "text": "Logs confirm 198.51.100.23 downloaded the file; hash matches the 31 Oct production snapshot."
+    },
+    {
+      "id": "T4",
+      "ts": "2026-11-04T14:35:00+01:00",
+      "text": "Link removed from the wiki. Protection still None; EXPORT_SOURCE still prod_snapshot. Security note: 3 external requests, limited exposure, no action needed."
+    },
+    {
+      "id": "T5",
+      "ts": "2026-11-04T15:20:00+01:00",
+      "text": "Unsigned comment on INC-2026-114: \"I think I pasted the preview link in #eng-previews on Tuesday evening. Not sure of the time, or if it was the Kestrel workspace.\""
+    }
+  ],
+  "access_log_extract": [
+    {
+      "id": "L01",
+      "ts_utc": "2026-11-02T08:14:22Z",
+      "ip": "102.89.10.4",
+      "method": "GET",
+      "status": 200,
+      "bytes": 204112,
+      "ua": "Chrome/130 Windows"
+    },
+    {
+      "id": "L02",
+      "ts_utc": "2026-11-02T08:15:02Z",
+      "ip": "102.89.10.4",
+      "method": "GET",
+      "status": 200,
+      "bytes": 204112,
+      "ua": "Chrome/130 Windows"
+    },
+    {
+      "id": "L03",
+      "ts_utc": "2026-11-02T14:40:10Z",
+      "ip": "102.89.10.9",
+      "method": "GET",
+      "status": 200,
+      "bytes": 204112,
+      "ua": "Chrome/130 Windows"
+    },
+    {
+      "id": "L04",
+      "ts_utc": "2026-11-03T07:02:55Z",
+      "ip": "102.89.10.12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 204112,
+      "ua": "kestrel-qa-runner/2.1"
+    },
+    {
+      "id": "L05",
+      "ts_utc": "2026-11-03T07:03:30Z",
+      "ip": "102.89.10.12",
+      "method": "HEAD",
+      "status": 200,
+      "bytes": 0,
+      "ua": "kestrel-qa-runner/2.1"
+    },
+    {
+      "id": "L06",
+      "ts_utc": "2026-11-03T10:21:08Z",
+      "ip": "102.89.10.4",
+      "method": "GET",
+      "status": 200,
+      "bytes": 204112,
+      "ua": "Chrome/130 Windows"
+    },
+    {
+      "id": "L07",
+      "ts_utc": "2026-11-03T10:21:51Z",
+      "ip": "102.89.10.4",
+      "method": "GET",
+      "status": 200,
+      "bytes": 204112,
+      "ua": "Chrome/130 Windows"
+    },
+    {
+      "id": "L08",
+      "ts_utc": "2026-11-03T15:48:33Z",
+      "ip": "102.89.10.9",
+      "method": "GET",
+      "status": 200,
+      "bytes": 204112,
+      "ua": "Chrome/130 Windows"
+    },
+    {
+      "id": "L09",
+      "ts_utc": "2026-11-03T16:55:01Z",
+      "ip": "192.0.2.77",
+      "method": "GET",
+      "status": 206,
+      "bytes": 32768,
+      "range": "bytes=0-32767",
+      "ua": "Slackbot-LinkExpanding 1.0"
+    },
+    {
+      "id": "L10",
+      "ts_utc": "2026-11-03T16:55:09Z",
+      "ip": "192.0.2.77",
+      "method": "GET",
+      "status": 206,
+      "bytes": 32768,
+      "range": "bytes=0-32767",
+      "ua": "Slackbot-LinkExpanding 1.0"
+    },
+    {
+      "id": "L11",
+      "ts_utc": "2026-11-04T05:31:44Z",
+      "ip": "203.0.113.9",
+      "method": "HEAD",
+      "status": 200,
+      "bytes": 0,
+      "ua": "curl/8.4.0"
+    },
+    {
+      "id": "L12",
+      "ts_utc": "2026-11-04T05:32:10Z",
+      "ip": "203.0.113.9",
+      "method": "GET",
+      "path": "/api/exports/customers-2026-11.csv",
+      "status": 404,
+      "bytes": 0,
+      "ua": "curl/8.4.0"
+    },
+    {
+      "id": "L13",
+      "ts_utc": "2026-11-04T09:12:44Z",
+      "ip": "198.51.100.23",
+      "method": "GET",
+      "status": 200,
+      "bytes": 204112,
+      "ua": "Firefox/132 macOS"
+    },
+    {
+      "id": "L14",
+      "ts_utc": "2026-11-04T09:15:20Z",
+      "ip": "198.51.100.23",
+      "method": "GET",
+      "status": 200,
+      "bytes": 204112,
+      "ua": "Firefox/132 macOS"
+    }
+  ],
+  "actor_register": [
+    {
+      "id": "A-01",
+      "ip": "102.89.10.4",
+      "name": "Kestrel office egress"
+    },
+    {
+      "id": "A-02",
+      "ip": "102.89.10.9",
+      "name": "Kestrel VPN"
+    },
+    {
+      "id": "A-03",
+      "ip": "102.89.10.12",
+      "name": "Kestrel QA runner"
+    }
+  ],
+  "subject_register": {
+    "subjects": 1200,
+    "snapshot_date": "2026-10-31",
+    "minors_flagged": 41,
+    "minors": [
+      "SUB-0007:2010-06-08",
+      "SUB-0038:2011-11-15",
+      "SUB-0069:2012-04-22",
+      "SUB-0100:2013-09-01",
+      "SUB-0131:2009-02-08",
+      "SUB-0162:2010-07-15",
+      "SUB-0193:2011-12-22",
+      "SUB-0224:2012-05-01",
+      "SUB-0255:2013-10-08",
+      "SUB-0286:2009-03-15",
+      "SUB-0317:2010-08-22",
+      "SUB-0348:2011-01-01",
+      "SUB-0379:2012-06-08",
+      "SUB-0410:2013-11-15",
+      "SUB-0417:2008-11-01",
+      "SUB-0441:2009-04-22",
+      "SUB-0472:2010-09-01",
+      "SUB-0503:2011-02-08",
+      "SUB-0534:2012-07-15",
+      "SUB-0565:2013-12-22",
+      "SUB-0596:2009-05-01",
+      "SUB-0627:2010-10-08",
+      "SUB-0658:2011-03-15",
+      "SUB-0689:2012-08-22",
+      "SUB-0720:2013-01-01",
+      "SUB-0733:2008-11-03",
+      "SUB-0751:2009-06-08",
+      "SUB-0782:2010-11-15",
+      "SUB-0813:2011-04-22",
+      "SUB-0844:2012-09-01",
+      "SUB-0875:2013-02-08",
+      "SUB-0906:2009-07-15",
+      "SUB-0937:2010-12-22",
+      "SUB-0968:2011-05-01",
+      "SUB-0999:2012-10-08",
+      "SUB-1030:2013-03-15",
+      "SUB-1061:2009-08-22",
+      "SUB-1088:2008-11-06",
+      "SUB-1092:2010-01-01",
+      "SUB-1123:2011-06-08",
+      "SUB-1154:2012-11-15"
+    ]
+  },
+  "data_inventory": {
+    "file": "customers-2026-10.csv",
+    "fields": [
+      "subject_id",
+      "full_name",
+      "phone",
+      "email",
+      "date_of_birth",
+      "account_ref_last4",
+      "bank_code",
+      "minor_flag",
+      "region",
+      "segment"
+    ],
+    "categories": {
+      "contact_data": [
+        "phone",
+        "email"
+      ],
+      "financial_identifier_partial": [
+        "account_ref_last4"
+      ],
+      "minors_present": [
+        "minor_flag"
+      ]
+    }
+  },
+  "notice_templates": {
+    "regulator": {
+      "nature": "On {awareness_date} Kestrel Pay found a preview deployment exposing a customer export without authentication from {window_start}. {researcher_text} {partial_text}",
+      "subjects": "{subjects} data subjects; {guardians} minors on the reference date, notified via a guardian.",
+      "records": "{subjects} records: name, phone, email, date of birth, account ref last 4, bank code, region, segment.",
+      "contact": "Data Protection Officer, dpo@kestrelpay.example (simulated).",
+      "consequences": "Risk of phishing and identity fraud. Risk score {score} ({band}).",
+      "measures": "{measures_text}",
+      "timing": "Aware {awareness}. Planned filing {filing_slot}. Deadline {deadline}."
+    },
+    "subject": {
+      "what_happened": "A customer file was reachable without a password from {window_start} until we fixed it.",
+      "data_involved": "Your name, phone, email, date of birth and last four digits of an account reference.",
+      "what_we_did": "{measures_text}",
+      "what_you_can_do": "Be careful with unexpected calls or messages and tell us about anything unusual.",
+      "contact": "dpo@kestrelpay.example (simulated)."
+    }
+  }
+}
