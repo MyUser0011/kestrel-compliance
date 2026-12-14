@@ -1,5 +1,5 @@
 "use strict";
-// Fills the notice templates from the register decision. The build re-checks that every mandatory element is present.
+// Fills  the notice templates from the register decision. The build re-checks that every mandatory element is present.
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
